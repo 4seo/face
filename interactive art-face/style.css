@@ -1,0 +1,189 @@
+/* =========================
+   1. Global
+========================= */
+
+:root {
+    --ui-color: white;
+    --ui-font-size: 11px;
+  }
+  
+  body {
+    margin: 0;
+    background: black;
+    color: var(--ui-color);
+    font-family: sans-serif;
+    overflow: hidden;
+    font-size: var(--ui-font-size);
+  }
+  
+  canvas {
+    display: block;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: pixelated;
+    image-rendering: optimize-contrast;
+}
+  
+  
+  
+  /* =========================
+     2. UI Layout
+  ========================= */
+  
+  #ui {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    padding: 10px;
+    background: transparent;
+  }
+  
+  #ui-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+  
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    padding: 0 10px;
+    box-sizing: border-box;
+  
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0);
+  }
+  
+  
+  /* =========================
+     3. Text / Label
+  ========================= */
+  
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  label,
+  select,
+  input,
+  button {
+    font-size: var(--ui-font-size);
+    color: var(--ui-color);
+  }
+  
+  
+  /* =========================
+     4. UI Sections
+  ========================= */
+  
+  .ui-section {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .ui-section.center {
+    justify-content: center;
+  }
+  
+  
+  /* =========================
+     5. Button
+  ========================= */
+  
+  button {
+    background: none;
+    border: 1px solid var(--ui-color);
+    color: var(--ui-color);
+    padding: 5px 30px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: var(--ui-color);
+    color: black;
+  }
+  
+  
+  /* =========================
+     6. Select
+  ========================= */
+  
+  select {
+    background: transparent;
+    border: 1px solid var(--ui-color);
+    color: var(--ui-color);
+    padding: 2px 6px;
+    border-radius: 10px;
+    appearance: none;
+  }
+  
+  
+  /* =========================
+     7. Range Slider
+  ========================= */
+  
+  input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100px;
+    height: 2px;
+  
+    background: rgba(255,255,255,0.4);
+    border-radius: 2px;
+    outline: none;
+  }
+  
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--ui-color);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--ui-color);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  
+  /* =========================
+     8. Circle Checkbox
+  ========================= */
+  
+  input[type="checkbox"] {
+    appearance: none;          /* 표준 */
+    -webkit-appearance: none;  /* Safari / iOS */
+  
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid var(--ui-color);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--ui-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  

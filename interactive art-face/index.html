@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Camera Pixel Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils"></script>
+<body>
+
+  <!-- UI -->
+  <div id="ui-bar">
+
+    <!-- Left -->
+    <div class="ui-section left">
+      <label>
+        Grid
+        <input type="range" id="gridSize" min="10" max="80" value="30">
+      </label>
+  
+      <label>
+        Theme
+        <select id="themeSelect">
+          <option value="theme1">Theme 1</option>
+          <option value="theme2">Theme 2</option>
+        </select>
+      </label>
+    </div>
+  
+    <!-- Center -->
+    <div class="ui-section center">
+      <button id="captureBtn">Capture</button>
+    </div>
+  
+    <!-- Right -->
+    <div class="ui-section right">
+      <label>
+        Mapping
+        <select id="mappingMode">
+          <option value="brightness">Brightness</option>
+          <option value="hue">Hue</option>
+        </select>
+      </label>
+  
+  
+      <label>
+        <input type="checkbox" id="rotateToggle" checked>
+        Rotate
+      </label>
+  
+      <label>
+        <input type="checkbox" id="trailToggle" checked>
+        Trail
+      </label>
+    </div>
+  
+  </div>
+  
+
+  <canvas id="canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
